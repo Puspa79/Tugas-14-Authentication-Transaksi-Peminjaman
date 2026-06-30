@@ -87,11 +87,22 @@
                 {{-- Filter Tag Kategori --}}
                 <div class="d-flex align-items-center flex-wrap gap-2 pt-2 border-top">
                     <span class="text-muted small fw-bold me-2">Filter Kategori:</span>
-                    <a href="{{ route('buku.index') }}" class="btn btn-sm {{ !request('kategori') ? 'btn-primary' : 'btn-outline-primary' }} rounded-pill px-3">Semua</a>
+                    <a href="{{ route('buku.index') }}" class="btn btn-sm {{ !request('kategori') ? 'btn-dark' : 'btn-outline-dark' }} rounded-pill px-3">Semua</a>
+                    
+                    @php
+                        $warnaFilter = [
+                            'Programming' => 'primary',
+                            'Database' => 'success',
+                            'Web Design' => 'info',
+                            'Networking' => 'warning',
+                            'Data Science' => 'danger',
+                        ];
+                    @endphp
+
                     @foreach(['Programming', 'Database', 'Web Design', 'Networking', 'Data Science'] as $kat)
                         <a href="{{ route('buku.index', ['kategori' => $kat]) }}" 
-                           class="btn btn-sm {{ request('kategori') == $kat ? 'btn-primary' : 'btn-outline-primary' }} rounded-pill px-3">
-                           {{ $kat }}
+                        class="btn btn-sm {{ request('kategori') == $kat ? 'btn-' . $warnaFilter[$kat] : 'btn-outline-' . $warnaFilter[$kat] }} rounded-pill px-3">
+                        {{ $kat }}
                         </a>
                     @endforeach
                 </div>
@@ -115,17 +126,26 @@
                         <tbody>
                             @forelse ($bukus ?? [] as $buku)
                                 <tr>
-                                    <td class="px-4 fw-semibold text-muted">{{ $loop->iteration }}</td>
-                                    <td>
-                                        <div class="mb-1">
-                                            <span class="badge bg-light text-dark border font-mono px-2 py-1 small">
-                                                {{ $buku->kode_buku ?? 'BK-PROG-2026' }}
-                                            </span>
-                                        </div>
-                                        <span class="badge bg-info text-white rounded-pill px-2 small-text" style="font-size: 0.75rem;">
-                                            {{ $buku->kategori ?? 'Programming' }}
+                                    <td class="px-4 fw-semibold text-muted">{{ $loop->iteration }}<td>
+                                    <div class="mb-1">
+                                        <span class="badge bg-light text-dark border font-mono px-2 py-1 small">
+                                            {{ $buku->kode_buku ?? 'BK-PROG-2026' }}
                                         </span>
-                                    </td>
+                                    </div>
+                                    @php
+                                        $warnaKategori = match($buku->kategori) {
+                                            'Programming' => 'bg-primary',
+                                            'Database' => 'bg-success',
+                                            'Web Design' => 'bg-info',
+                                            'Networking' => 'bg-warning text-dark',
+                                            'Data Science' => 'bg-danger',
+                                            default => 'bg-secondary',
+                                        };
+                                    @endphp
+                                    <span class="badge {{ $warnaKategori }} text-white rounded-pill px-2 small-text" style="font-size: 0.75rem;">
+                                        {{ $buku->kategori ?? 'Programming' }}
+                                    </span>
+                                </td>
                                     <td>
                                         <h5 class="fw-bold text-gray-800 mb-1" style="font-size: 1.05rem;">{{ $buku->judul ?? 'PostgreSQL Advanced' }}</h5>
                                         <div class="text-muted small">

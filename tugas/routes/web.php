@@ -30,7 +30,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('buku', BukuController::class);
  
     // Anggota - CRUD
-    Route::get('/anggota/search', [App\Http\Controllers\AnggotaController::class, 'index'])->name('anggota.search');
+    Route::get('/anggota/search', [App\Http\Controllers\AnggotaController::class, 'search'])->name('anggota.search');
     Route::get('/anggota/export', [App\Http\Controllers\AnggotaController::class, 'export'])->name('anggota.export');
     Route::resource('anggota', AnggotaController::class);
  
@@ -39,7 +39,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/transaksi/laporan/pdf', [TransaksiController::class, 'exportPdf'])->name('transaksi.laporan.pdf');
     Route::put('/transaksi/{id}/kembalikan', [TransaksiController::class, 'kembalikan'])->name('transaksi.kembalikan');
     Route::resource('transaksi', TransaksiController::class);
-    Route::put('/transaksi/{id}/kembalikan', [TransaksiController::class, 'kembalikan'])->name('transaksi.kembalikan');
 
 });
  

@@ -4,78 +4,131 @@
     <meta charset="utf-8">
     <title>Laporan Transaksi</title>
     <style>
-        body { font-family: Arial, sans-serif; font-size: 11px; color: #000; margin: 20px; }
-        h2 { text-align: center; font-size: 15px; margin-bottom: 4px; }
-        .subtitle { text-align: center; font-size: 10px; color: #555; margin-bottom: 16px; }
-        .summary { display: flex; gap: 20px; margin-bottom: 14px; }
-        .summary-box { border-left: 4px solid #2563eb; padding: 6px 10px; background: #f0f4ff; }
-        .summary-box.red { border-color: #dc2626; background: #fff0f0; }
-        .summary-box span { display: block; font-size: 10px; color: #555; }
-        .summary-box strong { font-size: 14px; color: #1d4ed8; }
-        .summary-box.red strong { color: #dc2626; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th { background-color: #1e3a5f; color: #fff; padding: 6px 8px; text-align: left; font-size: 10px; text-transform: uppercase; }
-        td { padding: 5px 8px; border-bottom: 1px solid #e5e7eb; font-size: 11px; }
-        tr:nth-child(even) td { background-color: #f9fafb; }
-        .kode { color: #db2777; font-family: monospace; }
-        .status-pinjam { background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; font-size: 10px; }
-        .status-kembali { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-size: 10px; }
-        .denda { text-align: right; color: #dc2626; font-weight: bold; }
-        .footer { margin-top: 20px; text-align: right; font-size: 10px; color: #888; }
+        body { font-family: 'Times New Roman', Times, serif; font-size: 11px; color: #000; margin: 15px 25px; }
+ 
+        /* Header Instansi / Kop Surat */
+        .kop-surat { text-align: center; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 18px; }
+        .kop-surat h1 { font-size: 16px; margin: 0; text-transform: uppercase; font-weight: bold; }
+        .kop-surat p { font-size: 11px; margin: 2px 0; }
+ 
+        /* Judul Laporan Diperkecil Sesuai Request */
+        h2 { text-align: center; font-size: 12px; margin: 15px 0 20px 0; text-transform: uppercase; font-weight: bold; }
+ 
+        /* Layout Info Surat dan Tanggal Kanan Atas */
+        .meta-wrapper { width: 100%; margin-bottom: 20px; }
+        .info-surat { float: left; width: 60%; font-size: 11px; line-height: 1.5; }
+        .info-surat table { border: none; width: auto; }
+        .info-surat td { padding: 1px 4px; vertical-align: top; border: none; }
+        .info-surat td.label { width: 120px; }
+        .info-surat td.titik-dua { width: 10px; text-align: center; }
+        .info-surat td.value { font-weight: bold; }
+ 
+        /* Blok Tanggal Atas Sebelah Kanan Banget */
+        .tanggal-atas { float: right; width: 35%; text-align: right; font-size: 11px; padding-right: 4px; font-weight: bold; }
+ 
+        /* Tabel Utama Data */
+        table.data { width: 100%; border-collapse: collapse; margin-top: 15px; table-layout: fixed; clear: both; }
+        table.data th, table.data td { border: 1px solid #000; padding: 6px 6px; font-size: 10.5px; word-wrap: break-word; }
+        table.data th { text-align: center; font-weight: bold; text-transform: uppercase; background-color: #f5f5f5; }
+        
+        .nowrap { white-space: nowrap; }
+        table.data td.denda { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        table.data td.center { text-align: center; }
+ 
+        /* Blok Tanda Tangan Bawah */
+        .ttd-wrapper { margin-top: 50px; width: 100%; clear: both; }
+        .ttd-box { float: right; text-align: center; width: 230px; font-size: 11px; }
+        .ttd-box .jabatan-wrapper { margin-bottom: 65px; }
+        .ttd-box .nama { text-decoration: underline; font-weight: bold; margin-top: 4px; }
+        .ttd-box .jabatan { font-size: 10.5px; }
+        .clearfix::after { content: ""; display: table; clear: both; }
+ 
+        .footer-note { margin-top: 35px; font-size: 8.5px; text-align: center; font-style: italic; color: #444; clear: both; }
     </style>
 </head>
 <body>
-
+ 
+    {{-- Kop Surat / Header Instansi --}}
+    <div class="kop-surat">
+        <h1>Perpustakaan Bina Nusantara</h1>
+        <p>Jl. Pahlawan No. 1, Pekalongan, Jawa Tengah</p>
+        <p>Email: perpustakaan@binanusantara.ac.id | Telp: (0285) 123456</p>
+    </div>
+ 
+    {{-- Judul Halaman (Ukurannya Sudah Dikecilkan) --}}
     <h2>Laporan Analisis Transaksi Perpustakaan</h2>
-    <p class="subtitle">Dicetak pada: {{ \Carbon\Carbon::now()->format('d-m-Y H:i') }}</p>
-
-    <div class="summary">
-        <div class="summary-box">
-            <span>Total Transaksi Sesuai Filter</span>
-            <strong>{{ $totalTransaksi }}</strong>
+ 
+    {{-- Gabungan Info Surat Kiri dan Tanggal Pojok Kanan Atas --}}
+    <div class="meta-wrapper clearfix">
+        <div class="info-surat">
+            <table>
+                <tr>
+                    <td class="label">Hal</td>
+                    <td class="titik-dua">:</td>
+                    <td class="value">Rekapitulasi Riwayat Peminjaman Buku</td>
+                </tr>
+                <tr>
+                    <td class="label">Total Transaksi (Filter)</td>
+                    <td class="titik-dua">:</td>
+                    <td class="value">{{ $totalTransaksi }} Data Transaksi</td>
+                </tr>
+                <tr>
+                    <td class="label">Total Denda Terbuku</td>
+                    <td class="titik-dua">:</td>
+                    <td class="value">Rp {{ number_format($totalDenda, 0, ',', '.') }}</td>
+                </tr>
+            </table>
         </div>
-        <div class="summary-box red">
-            <span>Total Denda Terkumpul</span>
-            <strong>Rp {{ number_format($totalDenda, 0, ',', '.') }}</strong>
+        
+        {{-- Tanggal ditaruh di paling kanan atas sejajar baris 'Hal' --}}
+        <div class="tanggal-atas">
+            Pekalongan, {{ \Carbon\Carbon::now()->format('d F Y') }}
         </div>
     </div>
-
-    <table>
+ 
+    {{-- Tabel Utama Data --}}
+    <table class="data">
         <thead>
             <tr>
-                <th>Kode</th>
-                <th>Anggota</th>
-                <th>Buku</th>
-                <th>Tgl Pinjam</th>
-                <th>Status</th>
-                <th style="text-align:right">Denda</th>
+                <th style="width: 11%;">Kode</th>
+                <th style="width: 22%;">Anggota</th>
+                <th style="width: 29%;">Buku</th>
+                <th style="width: 14%;">Tgl Pinjam</th>
+                <th style="width: 12%;">Status</th>
+                <th style="width: 12%;">Denda</th>
             </tr>
         </thead>
         <tbody>
             @forelse($transaksis as $trx)
             <tr>
-                <td class="kode">{{ $trx->kode_transaksi }}</td>
+                <td class="center nowrap" style="font-family: monospace; font-size: 9.5px;">{{ $trx->kode_transaksi }}</td>
                 <td>{{ $trx->anggota->nama }}</td>
                 <td>{{ $trx->buku->judul }}</td>
-                <td>{{ \Carbon\Carbon::parse($trx->tanggal_pinjam)->format('d-m-Y') }}</td>
-                <td>
-                    @if($trx->status == 'dipinjam')
-                        <span class="status-pinjam">Dipinjam</span>
-                    @else
-                        <span class="status-kembali">Dikembalikan</span>
-                    @endif
-                </td>
-                <td class="denda">Rp {{ number_format($trx->denda, 0, ',', '.') }}</td>
+                <td class="center nowrap">{{ \Carbon\Carbon::parse($trx->tanggal_pinjam)->format('d-m-Y') }}</td>
+                <td class="center nowrap">{{ ucfirst(strtolower($trx->status)) }}</td>
+                <td class="denda">Rp {{ number_format($trx->denda ?? 0, 0, ',', '.') }}</td>
             </tr>
             @empty
             <tr>
-                <td colspan="6" style="text-align:center; color:#999; padding: 12px;">Tidak ada data transaksi.</td>
+                <td colspan="6" style="text-align:center; padding: 15px; color: #555;">Tidak ada data transaksi yang memenuhi kriteria filter.</td>
             </tr>
             @endforelse
         </tbody>
     </table>
-
-    <div class="footer">Perpustakaan &mdash; {{ \Carbon\Carbon::now()->format('d/m/Y') }}</div>
-
+ 
+    {{-- Blok Tanda Tangan Bawah --}}
+    <div class="ttd-wrapper clearfix">
+        <div class="ttd-box">
+            <div class="jabatan-wrapper">
+                <div>Mengetahui,</div>
+                <div class="jabatan">Petugas Penanggung Jawab</div>
+            </div>
+            <div class="nama">Puspa Dwi Setyorini</div>
+            <div class="jabatan">NIP. Perpustakaan-2026001</div>
+        </div>
+    </div>
+ 
+    <p class="footer-note">Dokumen ini dihasilkan secara otomatis oleh Sistem Informasi Perpustakaan dan sah tanpa memerlukan cap basah resmi.</p>
+ 
 </body>
 </html>

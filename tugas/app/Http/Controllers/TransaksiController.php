@@ -165,37 +165,6 @@ class TransaksiController extends Controller
         return 0;
     }
 
-        public function kembali($id)
-    {
-        $transaksi = Transaksi::findOrFail($id);
-        
-        if ($transaksi->status === 'dikembalikan') {
-            return redirect()->back()->with('error', 'Buku sudah dikembalikan sebelumnya.');
-        }
-
-        $tanggalSelesai = Carbon::now(); // Tanggal hari ini
-        $tenggatKembali = Carbon::parse($transaksi->tanggal_kembali);
-        $denda = 0;
-
-        // Perhitungan Denda: Rp 5.000 / hari jika terlambat
-        if ($tanggalSelesai->isAfter($tenggatKembali)) {
-            $hariTerlambat = $tanggalSelesai->diffInDays($tenggatKembali);
-            $denda = $hariTerlambat * 5000;
-        }
-
-        // Update Status Transaksi
-        $transaksi->update([
-            'tanggal_dikembaliikan' => $tanggalSelesai->toDateString(),
-            'status' => 'dikembalikan',
-            'denda' => $denda,
-        ]);
-
-        // Update Stok Buku: bertambah 1
-        $buku = Buku::findOrFail($transaksi->buku_id);
-        $buku->increment('stok');
-
-        return redirect()->route('transaksi.index')->with('success', 'Buku berhasil dikembalikan. Denda: Rp ' . number_format($denda, 0, ',', '.'));
-    }
 
     public function laporan(Request $request)
     {
@@ -228,11 +197,19 @@ class TransaksiController extends Controller
 
     public function exportPdf(Request $request)
     {
+        // 1. Ambil data transaksi beserta relasinya
         $transaksis = Transaksi::with(['anggota', 'buku'])->get();
+        
+        // 2. Ambil data semua anggota (jika dibutuhkan oleh view)
         $anggotaList = \App\Models\Anggota::all();
-        $totalDenda = 0;
-        $totalTransaksi = $transaksis->count(); // tambahkan ini
+        
+        // 3. SEBELUMNYA: $totalDenda = 0; -> DIUBAH AGAR MENGHITUNG OTOMATIS:
+        $totalDenda = $transaksis->sum('denda');
+        
+        // 4. Hitung total baris transaksi
+        $totalTransaksi = $transaksis->count(); 
 
+        // 5. Generate PDF menggunakan data yang sudah valid
         $pdf = app('dompdf.wrapper')->loadView('transaksi.laporan_pdf', compact(
             'transaksis',
             'totalDenda',
@@ -241,5 +218,28 @@ class TransaksiController extends Controller
         ));
 
         return $pdf->download('Laporan-Transaksi-Perpustakaan.pdf');
+    }
+
+    public function destroy(string $id)
+    {
+        try {
+            DB::transaction(function () use ($id) {
+                $transaksi = Transaksi::findOrFail($id);
+                
+                // Kalau buku masih dipinjam, kembalikan stoknya dulu sebelum dihapus
+                if ($transaksi->status == 'Dipinjam') {
+                    $transaksi->buku->increment('stok');
+                }
+                
+                $transaksi->delete();
+            });
+
+            return redirect()->route('transaksi.index')
+                            ->with('success', 'Transaksi berhasil dihapus!');
+                            
+        } catch (\Exception $e) {
+            return redirect()->back()
+                            ->with('error', 'Gagal menghapus transaksi: ' . $e->getMessage());
+        }
     }
 }

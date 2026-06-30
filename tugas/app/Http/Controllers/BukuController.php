@@ -13,17 +13,47 @@ class BukuController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        // Ambil semua data buku dari database
-        $bukus = Buku::latest()->get();
-        
-        // Statistik untuk card
+        // Mulai query builder
+        $query = Buku::query();
+
+        // Filter Keyword (judul, pengarang, penerbit)
+        if ($request->filled('keyword')) {
+            $keyword = $request->keyword;
+            $query->where(function ($q) use ($keyword) {
+                $q->where('judul', 'like', "%{$keyword}%")
+                ->orWhere('pengarang', 'like', "%{$keyword}%")
+                ->orWhere('penerbit', 'like', "%{$keyword}%");
+            });
+        }
+
+        // Filter Tahun
+        if ($request->filled('tahun')) {
+            $query->where('tahun_terbit', $request->tahun);
+        }
+
+        // Filter Status Stok
+        if ($request->filled('status')) {
+            if ($request->status == 'tersedia') {
+                $query->where('stok', '>', 0);
+            } elseif ($request->status == 'habis') {
+                $query->where('stok', 0);
+            }
+        }
+
+        // Filter Kategori
+        if ($request->filled('kategori')) {
+            $query->where('kategori', $request->kategori);
+        }
+
+        $bukus = $query->latest()->get();
+
+        // Statistik untuk card (tetap dari total keseluruhan, bukan hasil filter)
         $totalBuku = Buku::count();
         $bukuTersedia = Buku::where('stok', '>', 0)->count();
         $bukuHabis = Buku::where('stok', 0)->count();
-        
-        // Return view dengan data
+
         return view('buku.index', compact(
             'bukus',
             'totalBuku',

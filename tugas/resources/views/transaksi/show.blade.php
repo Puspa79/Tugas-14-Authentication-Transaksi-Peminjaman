@@ -23,7 +23,7 @@
                     <tr><th class="bg-light">Judul Buku</th><td>{{ $transaksi->buku->judul }}</td></tr>
                     <tr><th class="bg-light">Tanggal Pinjam</th><td>{{ \Carbon\Carbon::parse($transaksi->tanggal_pinjam)->format('d-m-Y') }}</td></tr>
                     <tr><th class="bg-light">Tenggat Kembali</th><td>{{ \Carbon\Carbon::parse($transaksi->tanggal_kembali)->format('d-m-Y') }}</td></tr>
-                    <tr><th class="bg-light">Tanggal Dikembalikan</th><td>{{ $transaksi->tanggal_dikembaliikan ? \Carbon\Carbon::parse($transaksi->tanggal_dikembaliikan)->format('d-m-Y') : '-' }}</td></tr>
+                    <tr><th class="bg-light">Tanggal Dikembalikan</th><td>{{ $transaksi->tanggal_dikembalikan ? \Carbon\Carbon::parse($transaksi->tanggal_dikembaliikan)->format('d-m-Y') : '-' }}</td></tr>
                     <tr>
                         <th class="bg-light">Status</th>
                         <td>

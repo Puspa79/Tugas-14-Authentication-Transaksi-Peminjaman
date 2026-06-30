@@ -9,11 +9,20 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             
             {{-- Judul Halaman --}}
-            <div class="flex items-center gap-2 bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m32-2v-2a4 4 0 00-4-4h-3a4 4 0 00-4 4v2M9 21h12a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-                <h1 class="text-2xl font-bold text-gray-900">Laporan Analisis Transaksi</h1>
+            <div class="flex items-center justify-between gap-2 bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m32-2v-2a4 4 0 00-4-4h-3a4 4 0 00-4 4v2M9 21h12a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <h1 class="text-2xl font-bold text-gray-900">Laporan Analisis Transaksi</h1>
+                </div>
+
+                <a href="{{ route('transaksi.index') }}" class="inline-flex items-center gap-1 px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white text-sm font-semibold rounded-md shadow-sm transition-colors duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Kembali
+                </a>
             </div>
 
             {{-- Form Filter --}}
@@ -95,10 +104,10 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $trx->buku->judul }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ \Carbon\Carbon::parse($trx->tanggal_pinjam)->format('d-m-Y') }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                    @if($trx->status == 'dipinjam')
-                                        <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-amber-100 text-amber-800 uppercase">{{ $trx->status }}</span>
+                                    @if($trx->status == 'Dipinjam')
+                                        <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-amber-100 text-amber-800">{{ $trx->status }}</span>
                                     @else
-                                        <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800 uppercase">{{ $trx->status }}</span>
+                                        <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">{{ $trx->status }}</span>
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-right text-red-600 font-bold">Rp {{ number_format($trx->denda, 0, ',', '.') }}</td>

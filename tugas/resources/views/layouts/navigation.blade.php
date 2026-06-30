@@ -24,9 +24,6 @@
                     <x-nav-link :href="route('transaksi.index')" :active="request()->routeIs('transaksi.*')">
                         {{ __('Transaksi') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('transaksi.laporan')" :active="request()->routeIs('transaksi.laporan')">
-                        Laporan Transaksi
-                    </x-nav-link>
                 </div>
             </div>
  

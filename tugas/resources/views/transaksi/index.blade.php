@@ -4,7 +4,7 @@
             {{ __('Daftar Transaksi') }}
         </h2>
     </x-slot>
-
+ 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             
@@ -21,12 +21,12 @@
                 </div>
                 
                 <div class="flex items-center gap-2 w-full sm:w-auto">
-                    {{-- Tombol Export PDF Tugas 2 --}}
-                    <a href="{{ route('transaksi.laporan.pdf') }}" class="inline-flex items-center justify-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg shadow-sm transition-colors gap-2 w-full sm:w-auto">
+                    {{-- Tombol Laporan Tugas 2 --}}
+                    <a href="{{ route('transaksi.laporan') }}" class="inline-flex items-center justify-center px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium rounded-lg shadow-sm transition-colors gap-2 w-full sm:w-auto">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m32-2v-2a4 4 0 00-4-4h-3a4 4 0 00-4 4v2M9 21h12a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
-                        Export PDF
+                        Laporan
                     </a>
                     
                     {{-- Tombol Pinjam Buku --}}
@@ -46,13 +46,13 @@
                     <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Transaksi</span>
                     <span class="text-3xl font-extrabold text-blue-600 mt-2">{{ $transaksis->count() }}</span>
                 </div>
-
+ 
                 {{-- Sedang Dipinjam --}}
                 <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-amber-500 flex flex-col justify-between">
                     <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Sedang Dipinjam</span>
                     <span class="text-3xl font-extrabold text-amber-500 mt-2">{{ $transaksis->where('status', 'Dipinjam')->count() }}</span>
                 </div>
-
+ 
                 {{-- Sudah Dikembalikan --}}
                 <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-green-500 flex flex-col justify-between">
                     <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Sudah Dikembalikan</span>
@@ -95,7 +95,7 @@
                                         @else
                                             <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-green-100 text-green-800">Dikembalikan</span>
                                         @endif
-
+ 
                                         {{-- Tugas 3 - Badge Terlambat --}}
                                         @if($transaksi->status == 'Dipinjam' && \Carbon\Carbon::parse($transaksi->tanggal_kembali)->isPast())
                                             <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded bg-red-100 text-red-800 animate-pulse" title="Tenggat: {{ $transaksi->tanggal_kembali->format('d M Y') }}">
